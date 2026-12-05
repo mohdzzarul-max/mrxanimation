@@ -58,3 +58,4 @@ android/key.properties
 supabase/.env
 supabase/.temp/
 /build/
+/dist/
