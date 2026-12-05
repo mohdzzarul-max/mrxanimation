@@ -1,0 +1,5 @@
+# Copy to android/key.properties (git-ignored). Keystore is created and backed up by the OWNER; never commit it.
+storeFile=../../keys/rewind-release.jks
+storePassword=
+keyAlias=rewind
+keyPassword=
