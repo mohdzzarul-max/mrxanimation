@@ -42,19 +42,28 @@ class DemoRepository implements Repository {
     if (latency > Duration.zero) await Future<void>.delayed(latency);
   }
 
+  static const _inspired = {
+    'dosa-hitam': 'LV Ombre Nomade', 'takhta': 'Creed Aventus', 'buruan': 'Azzaro The Most Wanted EDP', 'mekar-liar': 'Marc-Antoine Barrois Tilia',
+    'angin-kota': 'Imperial Bois', 'berteduh': 'Beach Hut Man', 'surat-rindu': 'Mon Paris', 'gadis-riuh': 'VS Bombshell',
+  };
+
+  /// Test hook (demo only).
+  void demoSetStock(String variantId, int onHand) => _onHand[variantId] = onHand;
+
   // ---- catalogue ----
   List<Product> _buildCatalogue() {
     final base = DateTime.utc(2026, 11, 1);
     Variant v(String p, int ml, int price, int stock) => Variant(id: '$p-$ml', productId: p, sizeMl: ml, priceSen: price, available: stock);
+    // Owner decision: every variant starts with 3 in stock.
     for (final p in const [
-      ['dosa-hitam', 10, 1900, 24], ['dosa-hitam', 50, 5900, 12],
-      ['takhta', 25, 3900, 9], ['takhta', 50, 5900, 3],
-      ['buruan', 10, 1900, 30], ['buruan', 25, 3900, 14], ['buruan', 50, 5900, 7],
-      ['mekar-liar', 50, 6500, 11], ['mekar-liar', 100, 10900, 5],
-      ['angin-kota', 25, 3500, 18], ['angin-kota', 55, 6200, 8],
-      ['berteduh', 50, 5900, 6], ['berteduh', 60, 6900, 0],
-      ['surat-rindu', 10, 1900, 20], ['surat-rindu', 50, 6500, 10],
-      ['gadis-riuh', 25, 3900, 0], ['gadis-riuh', 60, 6900, 0],
+      ['dosa-hitam', 10, 1900, 3], ['dosa-hitam', 50, 5900, 3],
+      ['takhta', 25, 3900, 3], ['takhta', 50, 5900, 3],
+      ['buruan', 10, 1900, 3], ['buruan', 25, 3900, 3], ['buruan', 50, 5900, 3],
+      ['mekar-liar', 50, 6500, 3], ['mekar-liar', 100, 10900, 3],
+      ['angin-kota', 25, 3500, 3], ['angin-kota', 55, 6200, 3],
+      ['berteduh', 50, 5900, 3], ['berteduh', 60, 6900, 3],
+      ['surat-rindu', 10, 1900, 3], ['surat-rindu', 50, 6500, 3],
+      ['gadis-riuh', 25, 3900, 3], ['gadis-riuh', 60, 6900, 3],
     ]) {
       _onHand.putIfAbsent('${p[0]}-${p[1]}', () => p[3] as int);
     }
@@ -76,6 +85,7 @@ class DemoRepository implements Repository {
         paidQty: paid,
         paletteIndex: pal,
         isDemo: true,
+        inspiredBy: _inspired[slug],
       );
     }
 
@@ -126,7 +136,7 @@ class DemoRepository implements Repository {
         Product(
           id: p.id, slug: p.slug, name: p.name, family: p.family, accords: p.accords, top: p.top, heart: p.heart, base: p.base,
           descMs: p.descMs, descEn: p.descEn, imageUrls: p.imageUrls, createdAt: p.createdAt, featured: p.featured,
-          paidQty: p.paidQty, paletteIndex: p.paletteIndex, isDemo: true,
+          paidQty: p.paidQty, paletteIndex: p.paletteIndex, isDemo: true, inspiredBy: p.inspiredBy,
           variants: [for (final v in p.variants) _liveVariant(v)],
         )
     ];

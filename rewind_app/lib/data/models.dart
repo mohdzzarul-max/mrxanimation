@@ -27,6 +27,7 @@ class Product {
   final int paidQty; // from actual paid orders
   final int paletteIndex;
   final bool isDemo;
+  final String? inspiredBy; // owner-supplied reference; shown only when showInspiredBy is true
   const Product({
     required this.id,
     required this.slug,
@@ -45,6 +46,7 @@ class Product {
     this.paidQty = 0,
     this.paletteIndex = 0,
     this.isDemo = false,
+    this.inspiredBy,
   });
   List<Variant> get activeVariants => variants.where((v) => v.active).toList()..sort((a, b) => a.sizeMl.compareTo(b.sizeMl));
   int? get minPriceSen => activeVariants.isEmpty ? null : activeVariants.map((v) => v.priceSen).reduce((a, b) => a < b ? a : b);

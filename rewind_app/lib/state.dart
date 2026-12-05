@@ -11,6 +11,9 @@ import 'data/repository.dart';
 
 /// Build-time mode: `--dart-define=REWIND_MODE=live` for production.
 const rewindMode = String.fromEnvironment('REWIND_MODE', defaultValue: 'demo');
+/// Owner decision: show the "inspired by" reference on product pages. Set false to hide everywhere (data stays).
+/// Naming other brands carries trademark / comparative-advertising risk if you sell commercially.
+const showInspiredBy = true;
 const isDemoBuild = rewindMode != 'live';
 
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('override in main'));

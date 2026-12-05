@@ -112,6 +112,10 @@ class _ProductState extends ConsumerState<ProductScreen> {
                 Text('REWIND® / ${s('family.${p.family.name}').toUpperCase()}', style: RW.label(context)),
                 const SizedBox(height: 8),
                 Semantics(header: true, child: Text(p.name, style: RW.displayXL(context))),
+                if (showInspiredBy && p.inspiredBy != null) ...[
+                  const SizedBox(height: 6),
+                  Text('${s('product.inspired')}: ${p.inspiredBy}', style: RW.mutedStyle(context)),
+                ],
                 if (p.accords.isNotEmpty) ...[
                   const SizedBox(height: 14),
                   Wrap(spacing: 8, runSpacing: 8, children: [for (final a in p.accords) Tag(a, color: RW.accent)]),

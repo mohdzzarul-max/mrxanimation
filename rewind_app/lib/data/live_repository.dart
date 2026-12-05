@@ -59,7 +59,7 @@ class LiveRepository implements Repository {
   // ---- catalogue ----
   @override
   Future<List<Product>> products() => _guard(() async {
-        final rows = await _db.from('products').select('id, slug, name, scent_family, accords, notes_top, notes_heart, notes_base, description_ms, description_en, featured, created_at, product_images(storage_path, sort_order), variants(id, size_ml, price_sen, active)').eq('active', true);
+        final rows = await _db.from('products').select('id, slug, name, scent_family, accords, notes_top, notes_heart, notes_base, description_ms, description_en, inspired_by, featured, created_at, product_images(storage_path, sort_order), variants(id, size_ml, price_sen, active)').eq('active', true);
         final avail = {for (final r in await _db.from('variant_availability').select()) r['variant_id'] as String: (r['available'] as num).toInt()};
         final sales = {for (final r in await _db.from('product_sales').select()) r['product_id'] as String: (r['paid_qty'] as num).toInt()};
         return [
@@ -70,6 +70,7 @@ class LiveRepository implements Repository {
               name: r['name'] as String,
               family: ScentFamily.values.firstWhere((f) => f.name == r['scent_family'], orElse: () => ScentFamily.woody),
               accords: List<String>.from(r['accords'] ?? const []),
+              inspiredBy: r['inspired_by'] as String?,
               top: List<String>.from(r['notes_top'] ?? const []),
               heart: List<String>.from(r['notes_heart'] ?? const []),
               base: List<String>.from(r['notes_base'] ?? const []),

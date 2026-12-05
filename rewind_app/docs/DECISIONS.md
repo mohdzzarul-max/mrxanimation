@@ -19,3 +19,4 @@
 | 15 | Hero tags unique per card instance; wordmark ignores system text scale | Found by the layout matrix test |
 | 16 | Display type tracking reduced after seeing W/I collide in screenshots | Visual QA |
 | 17 | Investor app/DB untouched: separate folder, separate Supabase project, no shared keys | Explicit user requirement |
+| 18 | Opening stock 3 per variant; "inspired by" names shown on product page behind `showInspiredBy` (lib/state.dart) | Owner instruction. Risk noted: naming other brands while selling commercially can attract trademark/comparative-advertising claims; flag is a one-line off switch, data stays in `products.inspired_by` |

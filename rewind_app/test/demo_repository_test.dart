@@ -83,6 +83,7 @@ void main() {
     });
     test('out of stock, over-stock and unknown variants are flagged; no negative totals', () async {
       final r = await repo();
+      r.demoSetStock('gadis-riuh-25', 0);
       final q = await r.quote(const QuoteRequest(lines: [
         CartLine(variantId: 'gadis-riuh-25', qty: 1, seenPriceSen: 3900),
         CartLine(variantId: 'takhta-50', qty: 99, seenPriceSen: 5900),
@@ -201,11 +202,12 @@ void main() {
   });
 
   group('catalogue', () {
-    test('only seed names, nothing from inspiration brands; out of stock states exist', () async {
+    test('seed names; every variant starts with 3 in stock (owner decision); inspired-by reference present', () async {
       final r = await repo();
       final p = await r.products();
+      expect(p.every((e) => e.inspiredBy != null), isTrue);
+      expect(p.expand((e) => e.variants).every((v) => v.available == 3), isTrue);
       expect(p.map((e) => e.name), containsAll(['DOSA HITAM', 'TAKHTA', 'BURUAN', 'MEKAR LIAR', 'ANGIN KOTA', 'BERTEDUH', 'SURAT RINDU', 'GADIS RIUH']));
-      expect(p.where((e) => !e.inStock), isNotEmpty);
       for (final prod in p) {
         for (final v in prod.variants) {
           expect([10, 25, 50, 55, 60, 100], contains(v.sizeMl));
